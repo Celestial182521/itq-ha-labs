@@ -1,4 +1,4 @@
-# ITQ – Alta Disponibilidad: Laboratorios Unidad 1
+# ITQ – Alta Disponibilidad: Laboratorios Unidades 1 y 2
 
 Alumno: celestial1825 · Entorno: Raspberry Pi 5 (Ubuntu 24.04, ARM64), Java 25, Quarkus 3.38
 
@@ -42,6 +42,23 @@ Imagen `celestial1825/catalog-service:1.0.0` publicada en Docker Hub y desplegad
 con `k8s/01-deployment.yaml` (readiness `/ready`, liveness `/live`) y `k8s/02-service.yaml`.
 Script del flujo completo: `catalog-service/lab-1.3.sh {build|deploy|check|clean}`.
 Evidencias y explicación técnica en [`lab-1.3/README.md`](lab-1.3/README.md).
+
+## Lab 2.1 – Arquitectura y componentes de Kubernetes → [`lab-2.1/`](lab-2.1/)
+
+Entorno: Kali Linux x86_64, Minikube v1.39.0, Kubernetes v1.37.0. Deployment `core-demo-quarkus` (2 réplicas)
+con la imagen `celestial1825/catalog-service:1.0.0` ([`demo-deployment.yaml`](lab-2.1/demo-deployment.yaml)).
+
+| Archivo | Contenido |
+|---|---|
+| `03-kube-system-pods.png` | Componentes del Control Plane en `Running` |
+| `04-componentstatuses.png` | scheduler, controller-manager y etcd en `Healthy` |
+| `06-apply-eventos.png` | Eventos: ScalingReplicaSet → SuccessfulCreate → Scheduled → Pulling → Created → Started |
+| `07-ips-red-plana.png` | IPs de los Pods (10.244.0.5 / 10.244.0.6) |
+| `08-curl-pod2-pod1.png` | `curl` Pod 2 → Pod 1 por IP directa: `{"status":"UP"}` |
+| `10-jerarquia.png` | Deployment → ReplicaSet → Pods |
+| `Reporte_Practica_2.1.pdf` | Reporte completo |
+
+Explicación y resto de capturas en [`lab-2.1/README.md`](lab-2.1/README.md).
 
 ## Código → [`catalog-service/`](catalog-service/)
 
