@@ -78,6 +78,23 @@ junto a `catalog-service`, con startup/readiness/liveness probes y estrategia `R
 
 Explicación y resto de capturas en [`lab-2.2/README.md`](lab-2.2/README.md).
 
+## Lab 2.3 – Configuración externa y escalamiento automático → [`lab-2.3/`](lab-2.3/)
+
+ConfigMap `inventory-config` y Secret `inventory-secrets` inyectados como variables de entorno en `inventory-service`,
+addon `metrics-server` y HPA `inventory-hpa` (2 a 6 réplicas, objetivo 50 % de CPU) ([`hpa.yaml`](lab-2.3/hpa.yaml)).
+
+| Archivo | Contenido |
+|---|---|
+| `01-configmap-y-secret.png` | `kubectl get configmap,secret` |
+| `05-env-inyectadas.png` | Variables del ConfigMap y Secret dentro del Pod |
+| `06-metrics-server-top-pods.png` | `kubectl top pods` con CPU y memoria |
+| `08-t1-hpa-escalando.png` | HPA en 107 %/50 %: réplicas 2 → 4 → 5 |
+| `12-logs-generador-completo.png` | Generador: HTTP 200 y 52,789 peticiones sin errores |
+| `13-t1-hpa-reduce-a-2.png` | Sin carga: regreso a 2 réplicas tras la estabilización |
+| `Reporte_Practica_2.3.pdf` | Reporte completo |
+
+Explicación y resto de capturas en [`lab-2.3/README.md`](lab-2.3/README.md).
+
 ## Código → [`catalog-service/`](catalog-service/)
 
 Código fuente del servicio con los patrones de resiliencia aplicados
