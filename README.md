@@ -60,6 +60,24 @@ con la imagen `celestial1825/catalog-service:1.0.0` ([`demo-deployment.yaml`](la
 
 Explicación y resto de capturas en [`lab-2.1/README.md`](lab-2.1/README.md).
 
+## Lab 2.2 – Multiservicios, health checks y rolling updates → [`lab-2.2/`](lab-2.2/)
+
+Nuevo microservicio `inventory-service` (imagen `celestial1825/inventory-service:1.0.0` y `:1.1.0`) desplegado
+junto a `catalog-service`, con startup/readiness/liveness probes y estrategia `RollingUpdate`
+(`maxSurge: 1`, `maxUnavailable: 0`) ([`deployment-service.yaml`](lab-2.2/deployment-service.yaml)).
+
+| Archivo | Contenido |
+|---|---|
+| `04-pods-y-services.png` | catalog-service + inventory-service (x2) en `Running` con sus Services |
+| `05-describe-tres-probes.png` | Startup, Readiness y Liveness en el `describe` del Pod |
+| `09-eventos-autocuracion.png` | Pod borrado → Killing → SuccessfulCreate → Scheduled → Started |
+| `11-set-image-rolled-out.png` | Rolling update a v1.1.0: `successfully rolled out` |
+| `13-t1-trafico-sin-cortes.png` | Tráfico cada segundo durante el update: 0 errores |
+| `16-rollback-undo.png` | `rollout undo` de regreso a v1.0.0 |
+| `Reporte_Practica_2.2.pdf` | Reporte completo |
+
+Explicación y resto de capturas en [`lab-2.2/README.md`](lab-2.2/README.md).
+
 ## Código → [`catalog-service/`](catalog-service/)
 
 Código fuente del servicio con los patrones de resiliencia aplicados
