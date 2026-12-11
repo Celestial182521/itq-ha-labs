@@ -11,6 +11,7 @@ Alumno: celestial1825 · Entorno: Raspberry Pi 5 (Ubuntu 24.04, ARM64), Java 25,
 | `03-respuestas-lentas.png` | Respuestas lentas (> 2.5 s) |
 | `availability-baseline.txt` | Salida completa de `test-availability.sh` |
 | `interpretacion.txt` | Interpretación de resultados |
+| `Reporte_Practica_1.1.pdf` | Reporte completo |
 
 Disponibilidad baseline: **0.68** (136 OK / 64 HTTP 500).
 
@@ -28,6 +29,7 @@ Disponibilidad baseline: **0.68** (136 OK / 64 HTTP 500).
 | `diff-catalog.txt` | Diff de `CatalogResource.java` |
 | `resilience-sample.txt` | Salida de `test-availability.sh` con patrones |
 | `availability-baseline.txt` | Baseline de 1.1 usado para comparar |
+| `Reporte_Practica_1.2.pdf` | Reporte completo |
 
 | Métrica | Lab 1.1 | Lab 1.2 |
 |---|---|---|
@@ -42,6 +44,7 @@ Imagen `celestial1825/catalog-service:1.0.0` publicada en Docker Hub y desplegad
 con `k8s/01-deployment.yaml` (readiness `/ready`, liveness `/live`) y `k8s/02-service.yaml`.
 Script del flujo completo: `catalog-service/lab-1.3.sh {build|deploy|check|clean}`.
 Evidencias y explicación técnica en [`lab-1.3/README.md`](lab-1.3/README.md).
+Reporte completo: [`lab-1.3/Reporte_Practica_1.3.pdf`](lab-1.3/Reporte_Practica_1.3.pdf).
 
 ## Lab 2.1 – Arquitectura y componentes de Kubernetes → [`lab-2.1/`](lab-2.1/)
 
